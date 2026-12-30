@@ -43,7 +43,17 @@ textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:1
   <button id="send">Урнаад илгээх</button>
   <p id="status"></p>
 </section>
-
+<dialog id="pop" oncancel="event.preventDefault()" style="border:2px solid var(--gold);border-radius:20px;background:var(--card);color:var(--ink);text-align:center;max-width:300px;padding:24px">
+  <div style="font-size:3rem">🎉</div>
+  <h2>Энэ жил надтай хийхийг хүссэн нэг зүйлээ сонгоорой</h2>
+  <div onclick="if(event.target.tagName==='BUTTON'){window.pick=event.target.textContent;document.getElementById('pop').close();win()}">
+    <button>✈️ Аялалд явах</button>
+    <button>☕ Кофе уух</button>
+    <button>🎬 Кино үзэх</button>
+    <button>🏔️ Уулд алхах</button>
+    <button>📸 Зураг авахуулах</button>
+  </div>
+</dialog>
 <script>
 // ↓↓ Мэндчилгээгээ энд бичнэ ↓↓
 const GREETING = "Шинэ жилийн мэнд! 2027 онд эрүүл энх, хайр, инээдээр дүүрэн байгаарай. — Урандэлгэр-ээс💛";
@@ -68,7 +78,7 @@ function drop() {
     burst(a ? b.getBoundingClientRect().x + 25 : 0, b.getBoundingClientRect().y + 25, 14);
     b.remove();
     $("score").textContent = "🔑 " + ++score + " / 5";
-    if (score === 5) win();
+    if (score === 5) { clearInterval(timer); $("pop").showModal(); }
   };
 }
 
