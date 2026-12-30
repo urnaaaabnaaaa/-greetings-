@@ -3,78 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Чамд бэлэг байна 🎁</title>
+<title>Чамд захидал ирлээ 💌</title>
 <style>
-:root{color-scheme:light;--bg:#dce9f7;--ink:#14284b;--card:#fff;--red:#b3203a;--on:#fff}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d38;--ink:#eef4ff;--card:#1a2c4f;--red:#e0586d;--on:#14080b}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:Georgia,serif;text-align:center}
-main{background:var(--card);margin:20px;padding:32px 24px;border-radius:24px;max-width:380px}
-h1{color:var(--red)}
-button{font:inherit;background:var(--red);color:var(--on);border:0;border-radius:16px;padding:12px 20px;margin:4px;cursor:pointer}
-.box{font-size:2.4rem}
-textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px}
+:root{color-scheme:light;--sky:linear-gradient(#bcd4ff,#f6e6ff);--ink:#1b1d4d;--card:#fffdf8;--gold:#a86400}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--sky:linear-gradient(#070b2a,#2b1656);--ink:#f7f3ff;--card:#1d1a45;--gold:#ffd166}}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--sky);color:var(--ink);font-family:Georgia,serif;text-align:center}
+canvas{position:fixed;inset:0;pointer-events:none}
+section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:auto}
+section[hidden]{display:none}
+h1{color:var(--gold);font-size:2rem;margin:10px}
+button{font:inherit;font-size:1.1rem;border:0;border-radius:99px;padding:14px 28px;background:var(--gold);color:var(--card);cursor:pointer;margin:10px}
+.fall{position:fixed;top:0;font-size:3rem;background:none;padding:0;margin:0}
+#score{position:fixed;top:14px;font-size:1.3rem}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:22px;max-width:340px;width:100%;box-sizing:border-box;line-height:1.7;min-height:220px}
+textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:12px;border-radius:12px}
 </style>
 </head>
 <body>
-<main>
-  <section id="game">
-    <h1>🎄 Чамд бэлэг байна!</h1>
-    <p id="msg">Аль хайрцагт байгаа вэ?</p>
-    <button class="box">🎁</button><button class="box">🎁</button><button class="box">🎁</button>
-  </section>
+<canvas id="fx"></canvas>
 
-  <section id="greet" hidden>
-    <h1>🎉 Оллоо!</h1>
-    <p id="to">Эрхэм найз минь,</p>
-    <p id="text"></p>
-    <button id="read">Уншлаа 💛</button>
-  </section>
+<section id="start">
+  <div style="font-size:5rem">💌</div>
+  <h1 id="hello">Чамд захидал ирлээ</h1>
+  <p>Гэхдээ цоожтой байна 🔒<br>Унаж буй 🎁 бэлгээс 5-ыг барьж нээгээрэй.</p>
+  <button id="go">Тоглож эхлэх</button>
+</section>
 
-  <section id="reply" hidden>
-    <h1>💌 Надад үгээ үлдээ</h1>
-    <textarea id="letter" rows="5" placeholder="Энд бичээрэй..."></textarea>
-    <button id="send">Урнаад илгээх</button>
-    <p id="status" aria-live="polite"></p>
-  </section>
-</main>
+<section id="game" hidden><div id="score">🔑 0 / 5</div></section>
+
+<section id="letter" hidden>
+  <h1>🎆 2027 он</h1>
+  <div class="card" id="text"></div>
+  <button id="read" hidden>💛</button>
+</section>
+
+<section id="reply" hidden>
+  <h1>Чин сэтгэлийн үгээ илгээгээрэй✍️</h1>
+  <textarea id="msg" rows="5" placeholder="Сэтгэлийн үгээ бичээрэй..."></textarea>
+  <button id="send"> илгээх</button>
+  <p id="status"></p>
+</section>
+
 <script>
-// Мэндчилгээгээ энд бичнэ
-const GREETING = "Шинэ жилийн мэнд! 2027 онд эрүүл энх, аз жаргал, инээд хөөрөөр дүүрэн байгаарай. Чи миний амьдралд байгаад баярлалаа. — Урнаа";
+// ↓↓ Мэндчилгээгээ энд бичнэ ↓↓
+const GREETING = "Шинэ жилийн мэнд! 2027 онд эрүүл энх, хайр, инээд, дансан дахь мөнгө нь дуусахгүй дүүрэн байгаарай. — Урандэлгэрээс";
 
 const $ = id => document.getElementById(id);
+const show = id => document.querySelectorAll("section").forEach(s => s.hidden = s.id !== id);
 const ner = new URLSearchParams(location.search).get("ner");
-if (ner) $("to").textContent = "Хайрт " + ner + " минь,";
-$("text").textContent = GREETING;
+if (ner) $("hello").textContent = ner + ", чамд захидал ирлээ";
 
-let tries = 0, won = false;
-document.querySelectorAll(".box").forEach(box => box.onclick = () => {
-  if (won) return;
-  tries++;
-  if (Math.random() < 1/3 || tries === 3) {
-    won = true;
-    box.textContent = "🎉";
-    setTimeout(() => { $("game").hidden = true; $("greet").hidden = false; }, 700);
-  } else {
-    box.textContent = "❄️";
-    $("msg").textContent = "Хоосон байна, дахиад үзээрэй 😄";
+let score = 0, timer;
+$("go").onclick = () => { show("game"); timer = setInterval(drop, 550); };
+
+function drop() {
+  const b = document.createElement("button");
+  b.className = "fall";
+  b.textContent = "🎁";
+  b.style.left = Math.random() * (innerWidth - 60) + "px";
+  $("game").appendChild(b);
+  const a = b.animate([{transform:"translateY(-60px)"}, {transform:`translateY(${innerHeight}px)`}], 3000);
+  a.onfinish = () => b.remove();
+  b.onpointerdown = () => {
+    burst(a ? b.getBoundingClientRect().x + 25 : 0, b.getBoundingClientRect().y + 25, 14);
+    b.remove();
+    $("score").textContent = "🔑 " + ++score + " / 10";
+    if (score === 5) win();
+  };
+}
+
+function win() {
+  clearInterval(timer);
+  show("letter");
+  const show5 = setInterval(() => burst(Math.random() * innerWidth, Math.random() * innerHeight / 2, 60), 500);
+  setTimeout(() => clearInterval(show5), 5000);
+  const chars = [...GREETING];
+  let i = 0;
+  const type = setInterval(() => {
+    $("text").textContent += chars[i++];
+    if (i === chars.length) { clearInterval(type); $("read").hidden = false; }
+  }, 55);
+}
+
+const cv = $("fx"), cx = cv.getContext("2d");
+let dots = [];
+function size() { cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener("resize", size);
+function burst(x, y, n) {
+  const color = `hsl(${Math.random() * 360} 90% 60%)`;
+  for (let k = 0; k < n; k++) {
+    const g = Math.random() * 6.28, v = 1 + Math.random() * 4;
+    dots.push({x, y, vx: Math.cos(g) * v, vy: Math.sin(g) * v, life: 60, color});
   }
-});
+}
+const snow = Array.from({length: 60}, () => ({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2}));
+(function draw() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = "#fff";
+  snow.forEach(s => {
+    s.y = (s.y + s.r / 1500) % 1;
+    cx.beginPath(); cx.arc(s.x * cv.width, s.y * cv.height, s.r, 0, 7); cx.fill();
+  });
+  dots = dots.filter(d => d.life-- > 0);
+  dots.forEach(d => {
+    d.x += d.vx; d.y += d.vy; d.vy += 0.05;
+    cx.fillStyle = d.color; cx.fillRect(d.x, d.y, 3, 3);
+  });
+  requestAnimationFrame(draw);
+})();
 
-$("read").onclick = () => { $("greet").hidden = true; $("reply").hidden = false; };
-
+$("read").onclick = () => show("reply");
 $("send").onclick = async () => {
-  const t = $("letter").value.trim();
+  const t = $("msg").value.trim();
   if (!t) { $("status").textContent = "Эхлээд үгээ бичээрэй"; return; }
   try {
     if (navigator.share) {
-      await navigator.share({ text: t });
+      await navigator.share({text: t});
       $("status").textContent = "Баярлалаа 💛";
     } else {
       await navigator.clipboard.writeText(t);
-      $("status").textContent = "Хуулагдлаа! Одоо Урнаа руу чатаар paste хийгээд илгээгээрэй.";
+      $("status").textContent = "Хуулагдлаа! Урнаа руу чатаар paste хийж илгээгээрэй.";
     }
+    burst(innerWidth / 2, innerHeight / 2, 120);
   } catch (e) {
-    $("status").textContent = "Илгээгдээгүй байна. Дахин оролдох эсвэл бичсэнээ хуулаад илгээгээрэй.";
+    $("status").textContent = "Илгээгдсэнгүй. Дахин дарж үзээрэй.";
   }
 };
 </script>
