@@ -38,7 +38,7 @@ textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:1
 </section>
 
 <section id="reply" hidden>
-  <h1>Чин сэтгэлийн үгээ илгээгээрэй. ✍️</h1>
+  <h1>Чин сэтгэлийн үгээ илгээгээрэй. ✍️</h1><input id="who" placeholder="Чиний нэр" style="font:inherit;padding:12px;border-radius:12px;width:100%;max-width:360px;box-sizing:border-box;margin-bottom:10px">
   <textarea id="msg" rows="5" placeholder="Сэтгэлийн үгээ бичээрэй..."></textarea>
   <button id="send">Урнаад илгээх</button>
   <p id="status"></p>
@@ -46,7 +46,7 @@ textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:1
 
 <script>
 // ↓↓ Мэндчилгээгээ энд бичнэ ↓↓
-const GREETING = "Шинэ жилийн мэнд! Чамтай өнгөрүүлсэн мөч бүр надад үнэтэй. 2027 онд эрүүл энх, хайр, инээдээр дүүрэн байгаарай. — Урнаа";
+const GREETING = "Шинэ жилийн мэнд! 2027 онд эрүүл энх, хайр, инээдээр дүүрэн байгаарай. — Урандэлгэр-ээс💛";
 
 const $ = id => document.getElementById(id);
 const show = id => document.querySelectorAll("section").forEach(s => s.hidden = s.id !== id);
@@ -122,10 +122,10 @@ $("send").onclick = async () => {
     const r = await fetch("https://formspree.io/f/xnpvweek", {
       method: "POST",
       headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({name: ner || "Найз", message: t})
+      body: JSON.stringify({name: $("who").value.trim() || ner || "Найз", message: t})
     });
     if (!r.ok) throw new Error();
-    $("status").textContent = "Урнаад очлоо 💛";
+    $("status").textContent = "Урандэлгэрт очлоо💛";
     burst(innerWidth / 2, innerHeight / 2, 120);
   } catch (e) {
     $("status").textContent = "Илгээгдсэнгүй. Дахин дарж үзээрэй.";
