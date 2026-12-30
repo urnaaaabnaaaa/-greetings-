@@ -30,5 +30,41 @@ button{font:inherit;background:var(--red);color:var(--on);border:0;border-radius
   <p id="wish" aria-live="polite"></p>
   <p>Хүндэтгэсэн, Urnaa</p>
 </main>
-<script>
-// Линкийн ард ?ner=Гэгээ
+  <script>
+const ner = new URLSearchParams(location.search).get("ner");
+if (ner) document.getElementById("to").textContent = "Хайрт " + ner + " танд";
+const wishes = [
+  "💰 2027 онд таны хэтэвч хэзээ ч хоосрохгүй байг!",
+  "❤️ Хайр, аз жаргал таныг хаа ч дагаж явг!",
+  "✈️ Мөрөөдсөн газраа аялах жил болог!"
+];
+document.querySelectorAll(".gift").forEach((g, i) => g.onclick = () => {
+  document.getElementById("wish").textContent = wishes[i];
+  for (let k = 0; k < 30; k++) {
+    const c = document.createElement("span");
+    c.textContent = ["🎉","✨","🎊","⭐"][k % 4];
+    c.style.cssText = "position:fixed;left:50%;top:50%;z-index:2;pointer-events:none";
+    document.body.appendChild(c);
+    c.animate([{transform:"none"}, {transform:`translate(${Math.random()*600-300}px,${Math.random()*600-300}px)`, opacity:0}], 1200).onfinish = () => c.remove();
+  }
+});
+function tick() {
+  let t = Math.floor((new Date(2027, 0, 1) - new Date()) / 1000);
+  document.getElementById("timer").textContent = t > 0
+    ? `⏳ ${Math.floor(t/86400)} өдөр ${Math.floor(t/3600)%24} цаг ${Math.floor(t/60)%60} мин ${t%60} сек`
+    : "🎆 2027 он гарлаа!";
+}
+tick();
+setInterval(tick, 1000);
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement("span");
+  s.className = "flake";
+  s.textContent = "❄";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = 6 + Math.random() * 8 + "s";
+  s.style.animationDelay = -Math.random() * 14 + "s";
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
