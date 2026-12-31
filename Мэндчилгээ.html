@@ -47,11 +47,24 @@ textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:1
    <button onclick="document.getElementById('pop').close()">Үргэлжлүүлэх</button>
   </div>
   </dialog>
-<dialog id="ask" style="border:2px solid var(--gold);border-radius:20px;background:var(--card);color:var(--ink);text-align:center;max-width:300px;padding:24px">
-  <div style="font-size:4rem">💌</div>
-  <h2>Та ч гэсэн надад мэндчилгээ дэвшүүлээрэй💜</h2>
-  <button onclick="document.getElementById('ask').close()">😇✍️</button>
-</dialog><audio id="music" src="music.mp3" loop></audio>
+<dialog id="ask">
+  <style>
+  #ask{width:min(320px,85vw);box-sizing:border-box;padding:32px 24px 22px;border:2px solid transparent;border-radius:28px;background:linear-gradient(160deg,#2a2160,#171338) padding-box,linear-gradient(135deg,#ffd166,#ff8fab,#a78bfa) border-box;color:#fff;text-align:center;box-shadow:0 0 45px #ff8fab66}
+  #ask[open]{animation:askIn .5s cubic-bezier(.2,1.5,.4,1)}
+  #ask::backdrop{background:#05071ab3;backdrop-filter:blur(5px)}
+  #ask .icon{font-size:4.5rem;animation:askFloat 2s ease-in-out infinite}
+  #ask h2{font-size:1.35rem;line-height:1.5;margin:14px 0 6px;color:#ffd166}
+  #ask p{margin:0 0 14px;opacity:.8}
+  #ask button{background:linear-gradient(90deg,#ffd166,#ff8fab);color:#241a4d;font-weight:bold;box-shadow:0 6px 20px #ff8fab55}
+  @keyframes askIn{from{opacity:0;transform:scale(.6) translateY(40px)}}
+  @keyframes askFloat{50%{transform:translateY(-10px) rotate(-5deg)}}
+  </style>
+  <div class="icon">💌</div>
+  <h2>Үүний өмнө та ч гэсэн мэндчилгээ дэвшүүлээрэй</h2>
+  <p>✨ Таны үгийг хүлээж байна ✨</p>
+  <button onclick="document.getElementById('ask').close()">За, бичье ✍️</button>
+</dialog>
+<audio id="music" src="music.mp3" loop></audio>
 <script>
 // ↓↓ Мэндчилгээгээ энд бичнэ ↓↓
 const GREETING = `Сайн уу? Ажил амьдрал нь давгүй юу😁 Амьдралд минь хамгийн гоё өнгө нэмдэг таньд "Шинэ оны мэнд" ххэ🥰 цаашдаа ч гэсэн энэ эрчээ битгий алдаарай🥹. За Тэгээд 2027 ондоо эрүүл энх, аз жаргалтай, ажил нь бүтэмжтэй, халаас нь дүүрэн, гэр бүл нь дулаахан, инээд нь тасрахгүй байг😇.— Урандэлгэр💛`;
