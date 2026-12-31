@@ -141,6 +141,8 @@ $("send").onclick = async () => {
     $("send").disabled = false;
   }
 };
+window.pick = localStorage.getItem("pick");
+if (location.hash === "#reply") show("reply");
 </script>
 </body>
 </html>
