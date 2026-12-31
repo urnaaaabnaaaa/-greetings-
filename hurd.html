@@ -21,6 +21,11 @@ button{font:inherit;font-size:1.2rem;margin-top:24px;padding:14px 32px;border:0;
 <div id="wheel"></div>
 <button id="spin">Эргүүлэх</button>
 <p id="result" aria-live="polite"></p>
+  <dialog id="win" style="border:2px solid #ffd166;border-radius:20px;background:#1d1a45;color:#fff;text-align:center;padding:32px;max-width:85vw">
+  <h2 id="prize"></h2>
+  <button id="share">Урнаад илгээх 💌</button>
+  <form method="dialog"><button>Болсон</button></form>
+</dialog>
 <script>
 // Бэлгүүдээ энд өөрчилнө: [зураг, бичиг]
 const prizes = [
@@ -51,9 +56,18 @@ btn.onclick = () => {
   result.textContent = "Эргэж байна...";
   turn += 1800 + Math.random() * 360;
   wheel.style.transform = `rotate(${turn}deg)`;
-  setTimeout(() => {
+   setTimeout(() => {
     const p = prizes[Math.floor(((360 - turn % 360) % 360) / seg)];
     result.textContent = "🎉 " + p[0] + " " + p[1] + "!";
+    document.getElementById("prize").textContent = result.textContent;
+    const share = document.getElementById("share");
+    const text = "Би хүрднээс " + p[0] + " " + p[1] + " хожлоо!";
+    share.textContent = "Урнаад илгээх 💌";
+    share.onclick = () => {
+      if (navigator.share) navigator.share({ text }).catch(() => {});
+      else navigator.clipboard.writeText(text).then(() => share.textContent = "Хуулагдлаа! Урнаад явуулаарай");
+    };
+    document.getElementById("win").showModal();
     btn.disabled = false;
   }, 4100);
 };
