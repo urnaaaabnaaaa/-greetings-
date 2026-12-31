@@ -61,12 +61,13 @@ textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:1
       <button>🎤Караоке орох</button>
     </div>
   </div>
-</dialog>
+</dialog><audio id="music" src="music.mp3" loop></audio>
 <script>
 // ↓↓ Мэндчилгээгээ энд бичнэ ↓↓
 const GREETING = "Шинэ жилийн мэнд! 2027 онд эрүүл энх, хайр, инээдээр дүүрэн байгаарай. — Урандэлгэр-ээс💛";
 
 const $ = id => document.getElementById(id);
+$("go").addEventListener("click", () => $("music").play());
 const show = id => document.querySelectorAll("section").forEach(s => s.hidden = s.id !== id);
 const ner = new URLSearchParams(location.search).get("ner");
 if (ner) $("hello").textContent = ner + ", чамд захидал ирлээ";
