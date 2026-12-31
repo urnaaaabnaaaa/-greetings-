@@ -36,7 +36,7 @@ textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:1
 <section id="reply" hidden>
   <h1>Чин сэтгэлийн үгээ илгээгээрэй. ✍️</h1><input id="who" placeholder="Чиний нэр" style="font:inherit;padding:12px;border-radius:12px;width:100%;max-width:360px;box-sizing:border-box;margin-bottom:10px">
   <textarea id="msg" rows="5" placeholder="Сэтгэлийн үгээ бичээрэй..."></textarea>
-  <button id="send">Урнаад илгээх</button>
+  <button id="send">Илгээх💕</button>
   <p id="status"></p>
 </section>
 <dialog id="pop" oncancel="event.preventDefault()" style="border:2px solid var(--gold);border-radius:20px;background:var(--card);color:var(--ink);text-align:center;max-width:300px;padding:24px">
@@ -49,7 +49,7 @@ textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:1
 </dialog><audio id="music" src="music.mp3" loop></audio>
 <script>
 // ↓↓ Мэндчилгээгээ энд бичнэ ↓↓
-const GREETING = "Шинэ жилийн мэнд! 2027 онд эрүүл энх, хайр, инээдээр дүүрэн байгаарай. — Урандэлгэр-ээс💛";
+const GREETING = "Сайн уу? Ажил амьдрал нь давгүй юу😁 Шинэ жилийн мэнд! 2027 онд эрүүл энх, хайр, инээдээр дүүрэн байгаарай. — Урандэлгэр-ээс💛";
 
 const $ = id => document.getElementById(id);
 $("go").addEventListener("click", () => $("music").play());
