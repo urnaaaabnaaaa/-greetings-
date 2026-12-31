@@ -9,13 +9,13 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--sky:linear-gradient(#070b2a,#2b1656);--ink:#f7f3ff;--card:#1d1a45;--gold:#ffd166}}
 body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--sky);color:var(--ink);font-family:Georgia,serif;text-align:center}
 canvas{position:fixed;inset:0;pointer-events:none}
-section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:auto}
+section{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;padding:20px;overflow:auto}
 section[hidden]{display:none}
 h1{color:var(--gold);font-size:2rem;margin:10px}
 button{font:inherit;font-size:1.1rem;border:0;border-radius:99px;padding:14px 28px;background:var(--gold);color:var(--card);cursor:pointer;margin:10px}
 .fall{position:fixed;top:0;font-size:3rem;background:none;padding:0;margin:0}
 #score{position:fixed;top:14px;font-size:1.3rem}
-.card{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:22px;max-width:340px;width:100%;box-sizing:border-box;line-height:1.7;min-height:220px}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:22px;max-width:340px;width:100%;box-sizing:border-box;line-height:1.7;min-height:220px;flex-shrink:0}
 textarea{width:100%;max-width:360px;box-sizing:border-box;font:inherit;padding:12px;border-radius:12px}
 </style>
 </head>
